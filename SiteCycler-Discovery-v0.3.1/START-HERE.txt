@@ -1,0 +1,65 @@
+SITE CYCLER — DISCOVERY SWEEP v0.3.1
+===================================
+
+This release fixes the v0.3.0 dashboard disconnect and shutdown problems.
+The discovery sweep and full-session observer remain unchanged.
+
+INSTALL / START
+---------------
+1. Close the old Site Cycler dashboard and any old Site Cycler process.
+   If the old Exit button is disconnected, use the PowerShell command below.
+   Close only the dedicated Site Cycler Chrome window, not regular Chrome.
+2. Double-click SiteCycler.exe. No Chrome extension or Hermes needed.
+3. Click "Start oldest website".
+4. Explore normally. When finished, click "Checked -> Next".
+   Alternatively click "Next without checking" if you want to leave the
+   site unmarked for the next sweep.
+5. Click "Export session ZIP" to retrieve the observation archive.
+
+DISCOVERY SWEEP RULES
+---------------------
+* Every entry is opened at most once per sweep. You advance it manually.
+* Order: oldest LAST CHECKED timestamp first (not last opened).
+* Old bundled websites with no check date are placed first in old list order.
+* New websites go to the end using their addition date even before being
+  checked. Addition does NOT count as a completed visit or check.
+* "Checked" is a user-confirmed review, NOT an automatic claim success.
+* Skipping does not update the check date, but moves past the site for the
+  current sweep. It will return in the next sweep.
+* No legacy Gentle, Daily or scored All queues. No timed auto-switching.
+* Observed readiness and timers can be recorded as tentative evidence but
+  do not change the discovery order or create scheduling cooldowns.
+* A sweep ends after every listed entry has been navigated to once.
+* "New sweep" resets only once-per-sweep progress and starts a new recording
+  at the next Start; it retains Last Checked dates, websites and recordings.
+
+CONTINUITY AND SAFETY
+---------------------
+* Existing custom sites, browser logins, observer rules and old recordings
+  remain under %LOCALAPPDATA%\SiteCyclerDemo.
+* The first upgrade saves an untouched copy of legacy scheduling data as
+  state-before-discovery-v0.3.json. Old daily/cooldown rules are ignored.
+* Pause/Resume and app restart keep the same discovery sweep and recording.
+* A second copy of v0.3.1 won't silently open against the same Chrome profile.
+* The recorder watches all allowlisted website tabs in Site Cycler's Chrome,
+  not your normal Chrome. Subdomains not listed are not automatically added.
+* The program performs no website claims, harvests or login autofill.
+* Broad HTML/screenshots can contain sensitive information. Inspect an
+  exported archive locally before sharing it anywhere.
+* Exports and future observer-rule imports work as in v0.2.2.
+
+The Exit button now responds promptly without waiting for a page observation,
+closes its managed Chrome, and on Windows requests closing Site Cycler dashboard
+windows. Its internal watchdog also prevents a stalled browser from leaving the
+server running invisibly. The dashboard uses a predictable localhost address
+so a stale window can reconnect following a restart (with a fresh control token).
+The Windows binary was cross-compiled and tested on Linux with real Chromium;
+there has been no direct test on your Windows installation yet.
+
+If an old Site Cycler is stuck in the background, run PowerShell once:
+  Get-Process SiteCycler* -ErrorAction SilentlyContinue | Stop-Process -Force
+
+For a new failure, send the error message or these *diagnostics only*:
+  %LOCALAPPDATA%\SiteCyclerDemo\app-diagnostics.log
+  %LOCALAPPDATA%\SiteCyclerDemo\browser-startup.log
+Do not share the chrome-profile directory (it contains login sessions).

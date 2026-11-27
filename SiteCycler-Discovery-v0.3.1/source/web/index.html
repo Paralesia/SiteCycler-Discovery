@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Cycler — Discovery Sweep</title><link rel="stylesheet" href="/ui.css"></head>
+<body><main id="app" data-token="__TOKEN__" data-instance="__INSTANCE__">
+<header class="top"><div class="brand"><span class="glyph">◈</span><div><div class="eyebrow">BROWSE • OBSERVE • LEARN</div><h1>Site Cycler <span class="subtle">03.1</span></h1></div></div><span class="offline">LOCAL ONLY</span></header>
+<p class="intro">One website at a time. You decide when to move on. The observer records allowed sites while you explore normally; no automatic switching, priority scores or inferred claim completions.</p>
+<div class="notice" id="notice" hidden></div>
+<section class="focus">
+  <div class="sectionline"><span class="mini-title">DO ONCE → NEXT</span><span id="visit" class="smallgray">Ready</span></div>
+  <div class="progressline"><strong id="progress">0 of 67</strong><span id="remaining" class="smallgray">sites visited this sweep</span></div>
+  <div class="meter"><div id="progressBar"></div></div>
+  <div class="main-title" id="siteName">Ready whenever you are.</div><div id="siteURL" class="url">The app opens a dedicated Chrome window.</div>
+  <p id="checkNote" class="signal muted">Mark a website <strong>Checked</strong> only when you've finished looking around. This does not mean any faucet or quest was completed.</p>
+  <div id="actions" class="actions"><button class="primary" data-action="start">▶ Start oldest website</button></div>
+  <div class="sweepnote"><span>Order: oldest <em>Checked</em> date first.</span><button id="newSweep" class="quiet" data-action="new_sweep">↻ New sweep</button></div>
+</section>
+<section class="queue"><div class="sectionline"><span class="mini-title">DISCOVERY ORDER</span><span class="smallgray" id="queueCount">—</span></div>
+  <div id="queueItems" class="queue-items"></div><button id="showQueue" class="quiet">Show entire list</button>
+  <p class="recordnote">Original entries without a check date start oldest. Newly added websites start at the end, without pretending they were checked. Skipped websites return in the next sweep unless you mark them checked.</p>
+</section>
+<section class="siteadd"><div class="sectionline"><span class="mini-title">ADD A WEBSITE</span><span class="smallgray">Joins at the end</span></div>
+ <form id="addSiteForm" class="siteadd-form"><input id="addSiteURL" type="url" placeholder="https://example.com/game" aria-label="Website URL" required><input id="addSiteName" type="text" placeholder="Optional nickname" aria-label="Website name" maxlength="120"><button class="secondary" type="submit">+ Add</button></form>
+ <p class="recordnote">The site joins both the discovery list and observation allowlist. All its pages on that allowed host can be observed.</p>
+</section>
+<section class="recorder"><div class="sectionline"><span class="mini-title">DISCOVERY SESSION RECORDER</span><span id="recStatus" class="record-label">NOT RECORDING</span></div>
+ <div class="metrics"><div><strong id="rEvents">0</strong><span>page events</span></div><div><strong id="rSnapshots">0</strong><span>HTML snapshots</span></div><div><strong id="rScreens">0</strong><span>screenshots</span></div></div>
+ <p class="recordnote" id="recDetails">Recording begins with Start and continues while you explore any allowed website in the dedicated browser. Pause/Resume keeps the same archive; New sweep begins a new recording.</p>
+ <div class="buttonrow"><a class="download primary" id="sessionExport" href="#">⬇ Export session ZIP</a><button id="rulesButton" class="secondary">↑ Import observer rules</button><input id="rulesFile" type="file" accept=".json,application/json" hidden></div>
+ <p class="recordnote">Broad observations may contain private gameplay/account data. Review the exported ZIP locally before sharing. Login keystrokes, browser cookies and network response bodies are not included.</p>
+ <p class="recordnote" id="rulesCount">Observer annotations: 0 rules</p>
+</section>
+<section class="events"><div class="sectionline"><span class="mini-title">RECENT ACTIVITY</span><a id="export" href="#">Export legacy summary</a></div><div id="eventItems"></div></section>
+<footer><span id="stateLocation"></span><span>Observed ≠ understood · Checked ≠ claimed</span><button class="exit" data-action="quit">Exit app</button></footer>
+</main><script src="/ui.js"></script></body></html>
